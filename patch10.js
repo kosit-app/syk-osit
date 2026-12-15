@@ -1,0 +1,2 @@
+/* OTOP: date year typing fix */
+window.OTOP_PATCH=(window.OTOP_PATCH||[]).concat([{"a": "const V={};V['reg.imp']=VIMP;", "r": "const V={};V['reg.imp']=VIMP;\nfor(const ev of ['input','change'])window.addEventListener(ev,e=>{const i=e.target;if(i&&i.type==='date'&&i.value){const y=+i.value.slice(0,4);if(y<1900)e.stopImmediatePropagation()}},true);"}, {"a": "const APP_TM='13:45';", "r": "const APP_TM='14:00';"}]);

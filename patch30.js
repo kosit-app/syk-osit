@@ -1,0 +1,2 @@
+/* patch30: 4.รายงานขาย - กราฟยอดขายแยกตามผู้ซื้อ (หุ้นส่วน/ลูกหนี้) แทนผู้บันทึก */
+window.OTOP_PATCH=(window.OTOP_PATCH||[]).concat([{"a": "<h3>ยอดขายแยกตามผู้ขาย</h3>${(()=>{const bb={};for(const t of rows){const k=t.by||'ไม่ระบุ';", "r": "<h3>ยอดขายแยกตามผู้ซื้อ (หุ้นส่วน)</h3>${(()=>{const bb={};for(const t of rows){const k=(t.party&&pn('debtors',t.party))||'ไม่ระบุผู้ซื้อ';"}, {"a": "const APP_VER='2026-12-14';const APP_TM='14:00';", "r": "const APP_VER='2026-12-14';const APP_TM='14:20';"}]);
