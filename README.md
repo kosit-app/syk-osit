@@ -1,3 +1,35 @@
-# syk-osit
+# syk-osit — SKY Wine / OTOP POS
 
-SKY Wine / OTOP POS — ไฟล์ที่รันอยู่บน https://skywine.vercel.app
+ไฟล์ทั้งหมดที่รันอยู่บน **https://skywine.vercel.app** (Vercel project `otop-ok`, ทีม `kosit-app`)
+แอป: ขายหน้าร้าน (POS) · สต็อก · บัญชี · รายงาน · ค่าคอมหุ้นส่วน · ประวัติแก้ไข
+
+## โครงสร้าง
+
+| ไฟล์ | หน้าที่ |
+|---|---|
+| `index.html` | ตัวโหลด: ดึงหน้าแอปหลักจาก Google Apps Script (เก็บแคชใน `localStorage` คีย์ `otop_html_v1`), ใช้ patch ทั้งหมด แล้วแสดงผล |
+| `shim.js` | ตัวกลางฐานข้อมูล (`claude.use('db')` → collection `master` / `tx`) |
+| `theme.js`, `sky.js` | ธีมและหน้าตา (สี, การ์ด, ตาราง) |
+| `patch.js` – `patch15.js` | ชุดแก้ไขแรก (ระบบเข้าใช้, รหัสผ่าน, แก้พิมพ์วันที่, ยอดยกมา) — โหลดจาก `index.html` |
+| `patch16.js` | ตัวโหลด patch ชุดถัดไป (`patch16a`, `17`–`20`, `21b`, `22` เป็นต้นไป) |
+| `patch16a.js` – `patch38.js` | ชุดแก้ไขต่อ ๆ มา (ดูหัวไฟล์แต่ละไฟล์ว่าทำอะไร) |
+| `patch21.js` | ถูกโหลดผ่าน `patch21b.js` |
+
+## วิธีทำงานของ patch
+
+แต่ละไฟล์เพิ่มรายการเข้า `window.OTOP_PATCH` เป็น `{a, r}` (หรือ `{a, b, r}`):
+
+- `a` = ข้อความในโค้ดแอปที่จะถูกแทน — **ต้องพบเพียง 1 จุดเท่านั้น**
+- `b` = (ถ้ามี) ข้อความปลายช่วง แทนตั้งแต่ `a` ถึงก่อน `b`
+- `r` = ข้อความใหม่
+
+patch ทำงานเรียงตามลำดับ ถ้ามีจุดใดไม่พบหรือพบซ้ำ **จะไม่แก้เลยสักจุด** (`OTOP_PATCHED=false`) เพื่อไม่ให้แอปเสีย
+
+## เพิ่ม patch ใหม่
+
+1. สร้าง `patchNN.js` ใหม่
+2. เพิ่ม `<script src="/patchNN.js"><\/script>` ต่อท้ายใน `patch16.js`
+3. deploy ทุกไฟล์ขึ้น Vercel ที่ path ราก (ไม่ใช่ `src/`)
+4. ตรวจในเบราว์เซอร์: `window.OTOP_PATCHED === true`
+
+> หมายเหตุ: โค้ดแอปหลักอยู่ใน Google Apps Script ไม่ได้อยู่ใน repo นี้
