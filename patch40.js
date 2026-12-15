@@ -1,0 +1,2 @@
+/* patch40: รายงานค่าคอม - ไม่นับลูกหนี้ประเภท โรงงาน / ลูกค้า OEM */
+window.OTOP_PATCH=(window.OTOP_PATCH||[]).concat([{"a": "const rows=txIn(['sale'],f).filter(t=>t.party);", "r": "const rows=txIn(['sale'],f).filter(t=>t.party&&!['oem','factory'].includes((S.debtors.find(d=>d.id===t.party)||{}).kind));"}, {"a": "const APP_VER='2026-12-15';const APP_TM='11:20';", "r": "const APP_VER='2026-12-15';const APP_TM='12:00';"}]);
