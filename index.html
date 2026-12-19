@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="/manifest.webmanifest"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#0d1b44"><meta name="apple-mobile-web-app-title" content="SKY wine"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
 <title>OTOP ร้านค้าชุมชน</title>
 <style>html,body{margin:0;height:100%;background:#0d131e;color:#cfe0f5;font:17px/1.5 Sarabun,system-ui,sans-serif}#ld{height:100%;display:grid;place-items:center;text-align:center;padding:20px}button{margin-top:12px;min-height:44px;padding:0 18px;border-radius:10px;border:0;background:#1d4e89;color:#fff;font:inherit}</style>
 <script src="/patch.js"></script><script src="/patch2.js"></script><script src="/patch3.js"></script><script src="/patch4.js"></script><script src="/patch5.js"></script><script src="/patch6.js"></script><script src="/patch7.js"></script><script src="/patch8.js"></script><script src="/patch9.js"></script><script src="/patch10.js"></script><script src="/patch11.js"></script><script src="/patch12.js"></script><script src="/patch13.js"></script><script src="/patch14.js"></script><script src="/patch15.js"></script><script src="/patch16.js"></script>
@@ -15,7 +16,7 @@ function patch(h){var P=window.OTOP_PATCH||[],o=h;for(var i=0;i<P.length;i++){va
  if(x.b!=null){var b=o.indexOf(x.b,a);if(b<0){console.warn('OTOP patch: ไม่พบจุดจบที่ '+i);window.OTOP_PATCHED=false;return h}o=o.slice(0,a)+x.r+o.slice(b)}
  else o=o.slice(0,a)+x.r+o.slice(a+x.a.length)}
  return o}
-function inject(h,ok){return h.replace(/<head[^>]*>/i,function(m){return m+'<script>window.OTOP_PATCHED='+(ok?'true':'false')+'<\/script><script src="/shim.js"><\/script><script src="/theme.js"><\/script>'})}
+function inject(h,ok){return h.replace(/<head[^>]*>/i,function(m){return m+'<link rel="manifest" href="/manifest.webmanifest"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#0d1b44"><meta name="apple-mobile-web-app-title" content="SKY wine"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><script>window.OTOP_PATCHED='+(ok?'true':'false')+'<\/script><script src="/shim.js"><\/script><script src="/theme.js"><\/script>'})}
 function render(h){var p=patch(h);document.open();document.write(inject(p,p!==h));document.close()}
 var p=fetch(API+'?raw=1',{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.text()}).then(function(h){if(!/<html/i.test(h))throw new Error('ข้อมูลแอปไม่ถูกต้อง');try{localStorage.setItem(K,h)}catch(e){}return h});
 if(cached&&/<html/i.test(cached)){var go1=function(){render(cached)};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(go1,0)});else setTimeout(go1,0);p.catch(function(){})}
